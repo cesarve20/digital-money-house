@@ -13,14 +13,21 @@ spring:
               uri: lb://USERS-SERVICE
               predicates:
                 - Path=/users/**
+
             - id: auth-service
               uri: lb://AUTH-SERVICE
               predicates:
                 - Path=/auth/**
-            - id: account-service
+
+            - id: account-service-accounts
               uri: lb://ACCOUNT-SERVICE
               predicates:
                 - Path=/accounts/**
+
+            - id: account-service-cards
+              uri: lb://ACCOUNT-SERVICE
+              predicates:
+                - Path=/cards/**
 
 eureka:
   instance:
